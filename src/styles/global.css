@@ -1,0 +1,11 @@
+/* Import Tailwind's base, components, and utilities styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* You can add custom base styles here if needed */
+/* For example:
+body {
+  @apply antialiased;
+}
+*/

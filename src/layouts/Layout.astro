@@ -1,0 +1,130 @@
+---
+import '../styles/global.css'; // Importar los estilos globales de Tailwind
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Corporate Website Landing Page" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+		<title>{title}</title>
+		<!-- SEO Meta Tags -->
+		<meta name="robots" content="index, follow" />
+		<meta name="googlebot" content="index, follow" />
+		<meta name="keywords" content="corporate, business, landing page, website, template" />
+		<meta name="author" content="Your Company" />
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://yourwebsite.com/" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content="Modern Corporate Website Landing Page Template" />
+		<meta property="og:image" content="https://yourwebsite.com/og-image.jpg" />
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content="https://yourwebsite.com/" />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content="Modern Corporate Website Landing Page Template" />
+		<meta property="twitter:image" content="https://yourwebsite.com/twitter-image.jpg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+		</head>
+		<script is:inline>
+			// Script para aplicar el tema inicial (evita FOUC - Flash Of Unstyled Content)
+			const theme = (() => {
+				if (typeof localStorage !== 'undefined' && localStorage.getItem('color-theme')) {
+					return localStorage.getItem('color-theme');
+				}
+				if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+					return 'dark';
+				}
+				return 'light';
+			})();
+
+			if (theme === 'dark') {
+				document.documentElement.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+			}
+			// Opcional: guardar el tema inferido si no estaba explícitamente guardado
+			// if (typeof localStorage !== 'undefined' && !localStorage.getItem('color-theme')) {
+			//   localStorage.setItem('color-theme', theme);
+			// }
+		</script>
+	<body class="bg-light-gray text-dark-gray dark:bg-dark-gray dark:text-light-gray font-sans">
+		<slot />
+		<script is:inline>
+			// Script para manejar el click del botón de cambio de tema
+			const themeToggleBtn = document.getElementById('theme-toggle');
+
+			if (themeToggleBtn) {
+				const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+				const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+				// Función para actualizar visualmente los iconos del botón
+				function updateButtonIcons(isDark) {
+					if (isDark) {
+						if (themeToggleLightIcon) themeToggleLightIcon.classList.remove('hidden');
+						if (themeToggleDarkIcon) themeToggleDarkIcon.classList.add('hidden');
+					} else {
+						if (themeToggleDarkIcon) themeToggleDarkIcon.classList.remove('hidden');
+						if (themeToggleLightIcon) themeToggleLightIcon.classList.add('hidden');
+					}
+				}
+
+				// Actualizar iconos al cargar la página basado en el tema actual
+				updateButtonIcons(document.documentElement.classList.contains('dark'));
+
+				// Añadir listener al botón
+				themeToggleBtn.addEventListener('click', () => {
+					// toggle theme
+					const isDark = document.documentElement.classList.toggle('dark');
+					localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+					updateButtonIcons(isDark);
+				});
+
+			} else {
+				console.error("Theme toggle button ('theme-toggle') not found.");
+			}
+
+			// Opcional: Escuchar cambios en la preferencia del sistema
+			window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+				// Solo actualiza si no hay preferencia guardada explícitamente
+				if (!localStorage.getItem('color-theme')) {
+					const isDark = e.matches;
+					document.documentElement.classList.toggle('dark', isDark);
+					// Actualizar iconos si el botón existe
+					if (themeToggleBtn) {
+						updateButtonIcons(isDark);
+					}
+				}
+			});
+		</script>
+		<script is:inline>
+			// Script para manejar el menú móvil (hamburguesa)
+			const mobileMenuButton = document.getElementById('mobile-menu-button');
+			const mobileMenu = document.getElementById('mobile-menu');
+
+			if (mobileMenuButton && mobileMenu) {
+				mobileMenuButton.addEventListener('click', () => {
+					mobileMenu.classList.toggle('hidden');
+					// Opcional: Cambiar el icono del botón (abierto/cerrado) si tienes iconos diferentes
+					// Opcional: Añadir/quitar clases para animación
+				});
+			} else {
+				if (!mobileMenuButton) console.error("Mobile menu button ('mobile-menu-button') not found.");
+				if (!mobileMenu) console.error("Mobile menu element ('mobile-menu') not found.");
+			}
+		</script>
+	</body>
+</html>
+

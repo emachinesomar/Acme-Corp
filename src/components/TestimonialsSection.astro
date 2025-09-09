@@ -1,0 +1,41 @@
+---
+// src/components/TestimonialsSection.astro
+const testimonials = [
+  {
+    image: "https://placehold.co/150x150/7FBC8C/FFFFFF?text=User+1", // URL corregida y más descriptiva
+    quote: "Este servicio superó mis expectativas. ¡Altamente recomendado!",
+    author: "Cliente Satisfecho",
+    title: "CEO, Empresa Ejemplo"
+  },
+  {
+    image: "https://placehold.co/150x150/8B5CF6/FFFFFF?text=User+2",
+    quote: "Increíble atención al detalle y soporte fantástico durante todo el proceso.",
+    author: "Usuario Feliz",
+    title: "Director de Marketing"
+  },
+  {
+    image: "https://placehold.co/150x150/EC4899/FFFFFF?text=User+3",
+    quote: "Una solución robusta y fácil de usar. Ha mejorado nuestra eficiencia.",
+    author: "Gerente de Proyecto",
+    title: "Tech Solutions Inc."
+  }
+];
+---
+
+<section class="py-12 md:py-20 bg-gray-100 dark:bg-gray-800">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 md:mb-16 text-gray-900 dark:text-white">Lo que dicen nuestros clientes</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {testimonials.map(testimonial => (
+        <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg text-center">
+          <img src={testimonial.image} alt={`Foto de ${testimonial.author}`} class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-blue-500 dark:border-blue-400" />
+          <blockquote class="text-gray-600 dark:text-gray-300 italic mb-4">
+            "{testimonial.quote}"
+          </blockquote>
+          <p class="font-semibold text-gray-800 dark:text-white">{testimonial.author}</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">{testimonial.title}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
